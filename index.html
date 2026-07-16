@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jan Kraege | Nexi Graduate Program Marketing Germany</title>
+
+  <style>
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --blue: #2e43ff;
+      --blue-dark: #1824a6;
+      --lime: #b7ff00;
+      --black: #15182b;
+      --white: #ffffff;
+      --light: #f6f7ff;
+      --text: #2b3045;
+      --muted: #69708a;
+      --border: #dfe3f3;
+      --shadow: 0 14px 34px rgba(46, 67, 255, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Language toggle: German default, button switches full page */
+    .lang-en, .lang-de { display: none !important; }
+    body.show-de .lang-de { display: initial !important; }
+    body.show-en .lang-en { display: initial !important; }
+
+    body.show-de p.lang-de,
+    body.show-de div.lang-de,
+    body.show-de h1.lang-de,
+    body.show-de h2.lang-de,
+    body.show-de h3.lang-de,
+    body.show-de h4.lang-de,
+    body.show-de span.lang-de,
+    body.show-de strong.lang-de {
+      display: block !important;
+    }
+
+    body.show-en p.lang-en,
+    body.show-en div.lang-en,
+    body.show-en h1.lang-en,
+    body.show-en h2.lang-en,
+    body.show-en h3.lang-en,
+    body.show-en h4.lang-en,
+    body.show-en span.lang-en,
+    body.show-en strong.lang-en {
+      display: block !important;
+    }
+
+    body.show-de .inline.lang-de,
+    body.show-en .inline.lang-en { display: inline !important; }
+
+    body.show-de .application-tag.lang-de,
+    body.show-de .hero-pill.lang-de,
+    body.show-en .application-tag.lang-en,
+    body.show-en .hero-pill.lang-en {
+      display: inline-flex !important;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 14px 8%;
+      background: rgba(255,255,255,0.98);
+      box-shadow: 0 3px 18px rgba(0,0,0,0.08);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      white-space: nowrap;
+    }
+
+    .logo-mark {
+      width: 50px;
+      height: 50px;
+      background: var(--white);
+      position: relative;
+      border: 3px solid var(--lime); border-radius: 50%; box-shadow: 0 4px 12px rgba(46, 67, 255, 0.16);
+    }
+
+    .logo-mark::before {
+      content: "NEXI";
+      position: absolute;
+      top: -17px;
+      left: 0;
+      color: var(--lime);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text {
+      font-weight: 800;
+      color: var(--black);
+      font-size: 15px;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-small {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 18px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      color: var(--black);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--blue); }
+
+    .language-toggle {
+      background: var(--white);
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      padding: 9px 15px;
+      border-radius: 5px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .language-toggle:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .nav-button {
+      background: var(--lime);
+      color: var(--black) !important;
+      padding: 10px 18px;
+      border-radius: 5px;
+      border: 1px solid #7bad00;
+      font-weight: 800;
+    }
+
+    header {
+      min-height: 650px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: var(--white);
+      text-align: center;
+      background:
+        linear-gradient(rgba(17,17,17,0.72), rgba(17,17,17,0.50)),
+        linear-gradient(120deg, rgba(46,67,255,0.94) 0%, rgba(21,24,43,0.91) 50%, rgba(183,255,0,0.36) 100%),
+        linear-gradient(135deg, #30363d 0%, #1f2428 100%);
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.11) 0 1px, transparent 1px 90px),
+        linear-gradient(0deg, rgba(255,255,255,0.10) 0 1px, transparent 1px 90px),
+        linear-gradient(28deg, transparent 0 30%, rgba(183,255,0,0.26) 30.2% 30.9%, transparent 31.1%),
+        linear-gradient(155deg, transparent 0 42%, rgba(255,255,255,0.16) 42.2% 42.7%, transparent 43%);
+      opacity: 0.82;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      left: -8%;
+      right: -8%;
+      bottom: -125px;
+      height: 260px;
+      background:
+        linear-gradient(90deg, rgba(46,67,255,0.96) 0 40%, rgba(183,255,0,0.93) 40% 58%, rgba(21,24,43,0.96) 58% 80%, rgba(255,255,255,0.94) 80% 100%);
+      transform: skewY(-3deg);
+      opacity: 0.82;
+    }
+
+    .machine-line {
+      position: absolute;
+      background: rgba(255,255,255,0.16);
+      height: 2px;
+      border-radius: 999px;
+      z-index: 1;
+    }
+
+    .machine-line.one { width: 360px; left: 7%; top: 28%; transform: rotate(-8deg); }
+    .machine-line.two { width: 420px; right: 8%; top: 40%; transform: rotate(9deg); }
+    .machine-line.three { width: 300px; left: 30%; bottom: 28%; transform: rotate(4deg); background: rgba(183,255,0,0.40); }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1080px;
+      padding: 90px 10%;
+    }
+
+    .application-tag {
+      background: rgba(255,255,255,0.92);
+      color: var(--black);
+      padding: 11px 18px;
+      border-radius: 5px;
+      font-weight: 900;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-size: 13px;
+      margin-bottom: 24px;
+      border-left: 8px solid var(--lime);
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+    }
+
+    header h1 {
+      font-size: 62px;
+      line-height: 1.05;
+      margin: 0;
+      color: var(--white);
+      text-shadow: 0 4px 18px rgba(0,0,0,0.32);
+    }
+
+    header h2 {
+      font-size: 27px;
+      font-weight: 500;
+      max-width: 960px;
+      margin: 22px auto 0;
+      color: rgba(255,255,255,0.96);
+    }
+
+    .tagline {
+      font-size: 18px;
+      max-width: 940px;
+      margin: 26px auto 0;
+      color: rgba(255,255,255,0.95);
+    }
+
+    .hero-pill {
+      align-items: center;
+      justify-content: center;
+      margin-top: 38px;
+      background: var(--lime);
+      color: var(--black);
+      border-radius: 5px;
+      padding: 14px 22px;
+      font-weight: 900;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+    }
+
+    section {
+      padding: 74px 8%;
+      max-width: 1300px;
+      margin: 0 auto;
+      scroll-margin-top: 100px;
+    }
+
+    h3 {
+      font-size: 42px;
+      color: var(--black);
+      text-align: center;
+      margin: 0 0 18px;
+      letter-spacing: -0.4px;
+      font-weight: 500;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto 40px;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    .accent-line {
+      width: 88px;
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue), var(--lime));
+      margin: 0 auto 34px;
+      border-radius: 5px;
+    }
+
+    .intro-box, .intro {
+      max-width: 940px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .intro-box p, .intro p {
+      font-size: 18px;
+      color: #374151;
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+
+    .intro-box strong, .intro strong { color: var(--blue); }
+
+    .status-box {
+      max-width: 900px;
+      margin: 34px auto 0;
+      background: var(--white);
+      border-left: 8px solid var(--lime);
+      border-radius: 5px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .status-box h4 {
+      color: var(--blue);
+      font-size: 24px;
+      margin: 0 0 12px;
+    }
+
+    .status-box p {
+      color: #374151;
+      font-size: 17px;
+      line-height: 1.75;
+      margin: 0;
+    }
+
+    .profile-grid, .program-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(300px, 550px));
+      justify-content: center;
+      gap: 28px;
+    }
+
+    .profile-box, .program-box {
+      background: var(--white);
+      border-radius: 5px;
+      padding: 42px;
+      min-height: 315px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 7px solid var(--blue);
+    }
+
+    .profile-box:nth-child(2),
+    .profile-box:nth-child(3),
+    .program-box:nth-child(2),
+    .program-box:nth-child(3) {
+      border-top-color: var(--lime);
+      background: #f8fafb;
+    }
+
+    .profile-box h4, .program-box h4 {
+      color: var(--blue);
+      font-size: 27px;
+      margin: 12px 0 14px;
+      font-weight: 700;
+    }
+
+    .profile-box p, .program-box p {
+      color: #374151;
+      font-size: 17px;
+      margin: 8px 0;
+    }
+
+    .emoji { font-size: 38px; }
+
+    .timeline {
+      max-width: 930px;
+      margin: 0 auto;
+      padding-left: 35px;
+      border-left: 5px solid var(--blue);
+    }
+
+    .timeline div {
+      margin-bottom: 24px;
+      font-size: 17px;
+      background: var(--white);
+      padding: 24px 26px;
+      border-radius: 5px;
+      box-shadow: 0 8px 22px rgba(0,31,95,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .timeline strong { color: var(--blue); }
+
+    .technology-band {
+      max-width: none;
+      background:
+        linear-gradient(rgba(24,36,166,0.90), rgba(21,24,43,0.92)),
+        linear-gradient(120deg, #2e43ff 0%, #1824a6 48%, #15182b 100%);
+      color: var(--white);
+      padding: 82px 10%;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .technology-band::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 80px),
+        linear-gradient(0deg, rgba(255,255,255,0.08) 0 1px, transparent 1px 80px),
+        linear-gradient(28deg, transparent 0 38%, rgba(226,0,21,0.35) 38.2% 39%, transparent 39.2%);
+      opacity: 0.9;
+    }
+
+    .technology-band h3, .technology-band p {
+      position: relative;
+      z-index: 2;
+    }
+
+    .technology-band h3 { color: var(--white); }
+
+    .technology-band p {
+      max-width: 940px;
+      margin: 12px auto;
+      font-size: 19px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.96);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 5px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      text-align: center;
+      border: 1px solid var(--border);
+      border-top: 6px solid var(--lime);
+    }
+
+    .card.accent {
+      background:
+        linear-gradient(180deg, rgba(232,238,252,0.65), rgba(255,255,255,0.96)),
+        var(--white);
+    }
+
+    .card h4 {
+      color: var(--blue);
+      font-size: 22px;
+      margin: 10px 0 12px;
+    }
+
+    .card p {
+      color: #374151;
+      font-size: 16.5px;
+    }
+
+    .highlight {
+      max-width: none;
+      background:
+        linear-gradient(rgba(21,24,43,0.90), rgba(21,24,43,0.94)),
+        linear-gradient(135deg, #2e43ff 0%, #1824a6 46%, #15182b 100%);
+      color: var(--white);
+      padding: 90px 10%;
+      text-align: center;
+      border-top: 8px solid var(--lime);
+      scroll-margin-top: 90px;
+    }
+
+    .highlight h3 {
+      color: var(--white);
+      font-size: 44px;
+      margin-bottom: 18px;
+    }
+
+    .highlight p {
+      max-width: 900px;
+      margin: 14px auto;
+      font-size: 19px;
+      line-height: 1.85;
+      color: rgba(255,255,255,0.96);
+    }
+
+    footer {
+      text-align: center;
+      padding: 50px 10%;
+      background: var(--black);
+      color: var(--white);
+      border-top: 8px solid var(--lime);
+    }
+
+    footer p {
+      margin: 14px 0;
+      font-size: 17px;
+      color: rgba(255,255,255,0.92);
+    }
+
+    footer strong {
+      font-size: 19px;
+      color: var(--white);
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    footer a { color: #ffffff; }
+    footer a:hover { color: var(--white); }
+
+    @media (max-width: 1050px) {
+      nav {
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      nav ul {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      header h1 { font-size: 52px; }
+    }
+
+    @media (max-width: 800px) {
+      nav { padding: 18px 6%; }
+
+      header { min-height: 620px; }
+      header h1 { font-size: 38px; }
+      header h2 { font-size: 21px; }
+
+      h3 { font-size: 31px; }
+      section { padding: 56px 6%; }
+
+      .profile-grid, .program-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-box, .program-box {
+        min-height: auto;
+        padding: 34px 24px;
+      }
+
+      .timeline { padding-left: 22px; }
+
+      .logo-wrap {
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+
+<body class="show-de">
+
+  <nav>
+    <div class="logo-wrap">
+      <div class="logo-mark"></div>
+      <div class="logo-text">
+        Nexi
+        <span class="logo-small">
+          <span class="lang-de inline">Bewerbung Graduate Program Marketing</span>
+          <span class="lang-en inline">Graduate Program Marketing Application</span>
+        </span>
+      </div>
+    </div>
+
+    <ul>
+      <li><a href="#intro"><span class="lang-de inline">Über mich</span><span class="lang-en inline">About Me</span></a></li>
+      <li><a href="#profile"><span class="lang-de inline">Profil</span><span class="lang-en inline">Profile</span></a></li>
+      <li><a href="#journey"><span class="lang-de inline">Werdegang</span><span class="lang-en inline">Journey</span></a></li>
+      <li><a href="#nexi"><span class="lang-de inline">Warum Nexi</span><span class="lang-en inline">Why Nexi</span></a></li>
+      <li><a href="#program"><span class="lang-de inline">Programm-Fit</span><span class="lang-en inline">Program Fit</span></a></li>
+      <li><a href="#requirements"><span class="lang-de inline">Anforderungen</span><span class="lang-en inline">Requirements</span></a></li>
+      <li><a href="#ideas"><span class="lang-de inline">Fokus</span><span class="lang-en inline">Focus</span></a></li>
+      <li><button class="language-toggle" id="languageToggle" type="button">English</button></li>
+      <li><a class="nav-button" href="#contact"><span class="lang-de inline">Kontakt</span><span class="lang-en inline">Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <div class="machine-line one"></div>
+    <div class="machine-line two"></div>
+    <div class="machine-line three"></div>
+
+    <div class="hero-content">
+      <p class="application-tag lang-de">Nexi Bewerbung</p>
+      <p class="application-tag lang-en">Nexi Application</p>
+
+      <h1 class="lang-de">Graduate Program<br>Marketing</h1>
+      <h1 class="lang-en">Graduate Program<br>Marketing</h1>
+
+      <h2 class="lang-de">Internationale Erfahrung, digitales Marketing und Customer Insights – für bessere Payment Experiences, starke Go-to-Market-Initiativen und nachhaltiges Wachstum in Europas PayTech-Markt.</h2>
+      <h2 class="lang-en">Combining international experience, digital marketing and customer insights to create better payment experiences, strong go-to-market initiatives and sustainable growth across Europe’s PayTech market.</h2>
+
+      <p class="tagline lang-de">Business Management Graduate • Digital Marketing • Customer Insights • CRM • Project Management • International Mindset</p>
+      <p class="tagline lang-en">Business Management Graduate • Digital Marketing • Customer Insights • CRM • Project Management • International Mindset</p>
+
+      <div class="hero-pill lang-de">Digital PayTech • Customer Journey • Go-to-Market • CRM • European Collaboration</div>
+      <div class="hero-pill lang-en">Digital PayTech • Customer Journey • Go-to-Market • CRM • European Collaboration</div>
+    </div>
+  </header>
+
+  <section id="intro">
+    <div class="intro-box">
+      <h3 class="lang-de">Liebes Nexi Team,</h3>
+      <h3 class="lang-en">Dear Nexi Team,</h3>
+      <div class="accent-line"></div>
+
+      <p class="lang-de">Mein Name ist Jan Kraege. Ich habe kürzlich meinen Master of Management an der University of Technology Sydney abgeschlossen und möchte meinen Berufseinstieg in einem internationalen, digitalen Umfeld gestalten, das Marketing, Technologie, Customer Experience und Projektverantwortung miteinander verbindet.</p>
+      <p class="lang-en">My name is Jan Kraege. I recently completed my Master of Management at the University of Technology Sydney and want to begin my career in an international digital environment that connects marketing, technology, customer experience and project ownership.</p>
+
+      <p class="lang-de">Was mit einem Auslandssemester in Australien begann, entwickelte sich zu mehreren Jahren Studium, Arbeit und persönlicher Weiterentwicklung in einem internationalen Umfeld. In dieser Zeit sammelte ich praktische Erfahrung in Marketing, Sales, Customer Insights, Marktanalysen, Kampagnenumsetzung, CRM-nahen Tools und datenbasierter Entscheidungsunterstützung.</p>
+      <p class="lang-en">What started as an exchange semester in Australia developed into several years of studying, working and growing in an international environment. During this time, I gained practical experience in marketing, sales, customer insights, market analysis, campaign execution, CRM-related tools and data-based decision support.</p>
+
+      <p class="lang-de">Das Nexi Graduate Program spricht mich besonders an, weil es genau die Bereiche verbindet, in denen ich mich weiterentwickeln möchte: <strong>digitale Customer Journeys, Product und B2B Marketing, Go-to-Market, europäische Zusammenarbeit, Projektmanagement und die Weiterentwicklung moderner Payment Experiences</strong>.</p>
+      <p class="lang-en">The Nexi Graduate Program strongly appeals to me because it combines exactly the areas in which I want to grow: <strong>digital customer journeys, product and B2B marketing, go-to-market, European collaboration, project management and the development of modern payment experiences</strong>.</p>
+    </div>
+
+  <section id="profile">
+    <h3>My Profile in 60 Seconds</h3>
+    <div class="accent-line"></div>
+
+    <p class="section-subtitle lang-de">Ein marketingorientierter Business Graduate mit internationaler Erfahrung, analytischer Denkweise und starkem Interesse an digitalen Produkten, CRM, Customer Experience, Go-to-Market und europäischer Zusammenarbeit.</p>
+    <p class="section-subtitle lang-en">A marketing-oriented business graduate with international experience, analytical thinking and a strong interest in digital products, CRM, customer experience, go-to-market and European collaboration.</p>
+
+    <div class="profile-grid">
+      <div class="profile-box">
+        <div class="emoji">⚙️</div>
+        <h4 class="lang-de">Digital PayTech Mindset</h4>
+        <h4 class="lang-en">Digital PayTech Mindset</h4>
+        <p class="lang-de">Mich interessiert, wie digitale Zahlungslösungen alltägliche Kundenerlebnisse einfacher, schneller und sicherer machen können.</p>
+        <p class="lang-en">I am interested in how digital payment solutions can make everyday customer experiences simpler, faster and more secure.</p>
+        <p class="lang-de">Die Verbindung aus Technologie, Marketing, Customer Experience und Geschäftsmodell macht Nexi für mich besonders attraktiv.</p>
+        <p class="lang-en">The combination of technology, marketing, customer experience and business model makes Nexi especially attractive to me.</p>
+      </div>
+
+      <div class="profile-box">
+        <div class="emoji">📊</div>
+        <h4 class="lang-de">Markt- & Wettbewerbsanalyse</h4>
+        <h4 class="lang-en">Market & Competitor Analysis</h4>
+        <p class="lang-de">Ich arbeite gerne mit Marktdaten, Customer Behaviour und Wettbewerbsinformationen, um klare Empfehlungen abzuleiten.</p>
+        <p class="lang-en">I enjoy working with market data, customer behaviour and competitive information to derive clear recommendations.</p>
+        <p class="lang-de">Bei BRITA Australia analysierte ich Kundensegmente, Marktpotenzial und kommerzielle Machbarkeit für ein potenzielles Subscription Model.</p>
+        <p class="lang-en">At BRITA Australia, I analysed customer segments, market potential and commercial viability for a potential subscription model.</p>
+      </div>
+
+      <div class="profile-box">
+        <div class="emoji">💻</div>
+        <h4 class="lang-de">Digitale Vertriebskanäle skalieren</h4>
+        <h4 class="lang-en">Digital Marketing & CRM</h4>
+        <p class="lang-de">Ich habe praktische Erfahrung mit digitalen Marketing-Tools wie Mailchimp und Salesforce Marketing Cloud gesammelt.</p>
+        <p class="lang-en">I gained practical experience with digital marketing tools such as Mailchimp and Salesforce Marketing Cloud.</p>
+        <p class="lang-de">Bei Tokyo Headspa unterstützte ich EDM Campaign Management, Kampagnenoptimierung, Performance Analysis und AI-assisted Content Ideation.</p>
+        <p class="lang-en">At Tokyo Headspa, I supported EDM campaign management, campaign optimisation, performance analysis and AI-assisted content ideation.</p>
+      </div>
+
+      <div class="profile-box">
+        <div class="emoji">🌍</div>
+        <h4 class="lang-de">Internationale Zusammenarbeit</h4>
+        <h4 class="lang-en">International Collaboration</h4>
+        <p class="lang-de">Studium und Arbeit in Australien haben mir geholfen, mich schnell in neue Umfelder einzufinden und kulturübergreifend zu kommunizieren.</p>
+        <p class="lang-en">Studying and working in Australia helped me adapt quickly to new environments and communicate across cultures.</p>
+        <p class="lang-de">Das passt sehr gut zu einem europäischen Graduate Program mit zwei Rotationen und Zusammenarbeit über Ländergrenzen hinweg.</p>
+        <p class="lang-en">This aligns very well with a European graduate program involving two rotations and cross-border collaboration.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="journey">
+    <h3 class="lang-de">Mein internationaler Werdegang</h3>
+    <h3 class="lang-en">My International Journey</h3>
+    <div class="accent-line"></div>
+
+    <div class="timeline">
+      <div>
+        <strong class="lang-de">🇩🇪 Deutschland — Bachelorstudium in Business Administration (2020–2024)</strong>
+        <strong class="lang-en">🇩🇪 Germany — Bachelor Studies in Business Administration (2020–2024)</strong>
+        <br />
+        <span class="lang-de inline">An der Hochschule Fresenius in Wiesbaden legte ich die Grundlage für meinen heutigen Marketing- und Business-Fokus. Besonders die Schwerpunkte Marketing, International Management und Organisationspsychologie haben mein Interesse an Kundenbedürfnissen, Märkten und internationaler Zusammenarbeit geprägt.</span>
+        <span class="lang-en inline">At Hochschule Fresenius in Wiesbaden, I built the foundation for my current marketing and business focus. My studies in Marketing, International Management and Organisational Psychology shaped my interest in customer needs, markets and international collaboration.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇦🇺 Australien — Auslandssemester an der University of Technology Sydney (2022)</strong>
+        <strong class="lang-en">🇦🇺 Australia — Exchange Semester at the University of Technology Sydney (2022)</strong>
+        <br />
+        <span class="lang-de inline">Mein Auslandssemester in Sydney war mein erster intensiver internationaler Berührungspunkt. Es hat mir gezeigt, wie wertvoll unterschiedliche Perspektiven, interkulturelle Kommunikation und Anpassungsfähigkeit im Business-Kontext sind.</span>
+        <span class="lang-en inline">My exchange semester in Sydney was my first major international experience. It showed me the value of different perspectives, intercultural communication and adaptability in a business context.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇦🇺 Australien — BRITA Australia, Sales & Marketing Assistant (Nov 2022 – Apr 2023)</strong>
+        <strong class="lang-en">🇦🇺 Australia — BRITA Australia, Sales & Marketing Assistant (Nov 2022 – Apr 2023)</strong>
+        <br />
+        <span class="lang-de inline">Bei BRITA Australia arbeitete ich an Marktanalysen, Customer Behaviour Research, Commercial Feasibility Assessments, Brand Tracking Data Analysis und strategischen Empfehlungen. Besonders wertvoll war für mich die Schnittstelle zwischen Marketing, Sales und E-Commerce.</span>
+        <span class="lang-en inline">At BRITA Australia, I worked on market analysis, customer behaviour research, commercial feasibility assessments, brand tracking data analysis and strategic recommendations. The interface between Marketing, Sales and E-commerce was especially valuable for me.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇩🇪 Deutschland — Bachelorarbeit mit Australien-Bezug (2024)</strong>
+        <strong class="lang-en">🇩🇪 Germany — Bachelor Thesis With Australian Market Focus (2024)</strong>
+        <br />
+        <span class="lang-de inline">In meiner Bachelorarbeit beschäftigte ich mich mit den Auswirkungen von COVID-19 auf Supply Chains im australischen Markt anhand einer Case Study zu BRITA. Dadurch konnte ich internationale Marktbedingungen, Supply-Chain-Fragen und strategische Unternehmensentscheidungen miteinander verbinden.</span>
+        <span class="lang-en inline">In my bachelor thesis, I examined the impact of COVID-19 on supply chains in the Australian market through a case study on BRITA. This allowed me to connect international market conditions, supply chain topics and strategic business decisions.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇦🇺 Australien — Master of Management an der UTS Sydney (Feb 2025 – Jun 2026)</strong>
+        <strong class="lang-en">🇦🇺 Australia — Master of Management at UTS Sydney (Feb 2025 – Jun 2026)</strong>
+        <br />
+        <span class="lang-de inline">Für meinen Master kehrte ich nach Sydney zurück und vertiefte mein Profil in Global Strategic Management und Strategic Supply Chain Management. Das Studium hat mein strategisches Denken, meine analytische Arbeitsweise und mein Verständnis für internationale Geschäftsmodelle weiter gestärkt.</span>
+        <span class="lang-en inline">For my Master’s degree, I returned to Sydney and deepened my profile in Global Strategic Management and Strategic Supply Chain Management. The program strengthened my strategic thinking, analytical approach and understanding of international business models.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🌍 UTS Work Integrated Learning — Interkulturelle Zusammenarbeit & globale Arbeitspraktiken</strong>
+        <strong class="lang-en">🌍 UTS Work Integrated Learning — Intercultural Collaboration & Global Workplace Practices</strong>
+        <br />
+        <span class="lang-de inline">Im Rahmen des Work Integrated Learning to Work Certificate beschäftigte ich mich zusätzlich mit interkultureller Zusammenarbeit und globalen Arbeitspraktiken. Diese Erfahrung passt sehr gut zu einem Traineeprogramm mit internationalen Stationen und bereichsübergreifenden Projekten.</span>
+        <span class="lang-en inline">As part of the Work Integrated Learning to Work Certificate, I further developed my understanding of intercultural collaboration and global workplace practices. This fits very well with a trainee program involving international assignments and cross-functional projects.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇦🇺 Australien — Tokyo Headspa Sydney, Marketing Intern (Jan 2026 – May 2026)</strong>
+        <strong class="lang-en">🇦🇺 Australia — Tokyo Headspa Sydney, Marketing Intern (Jan 2026 – May 2026)</strong>
+        <br />
+        <span class="lang-de inline">Bei Tokyo Headspa unterstützte ich Social Media und EDM Campaign Management, Kampagnenoptimierung, Performance Analysis, Competitive Benchmarking, Influencer Research und AI-assisted Content Ideation. Dabei arbeitete ich unter anderem mit Mailchimp und Salesforce Marketing Cloud.</span>
+        <span class="lang-en inline">At Tokyo Headspa, I supported social media and EDM campaign management, campaign optimisation, performance analysis, competitive benchmarking, influencer research and AI-assisted content ideation. I also worked with tools such as Mailchimp and Salesforce Marketing Cloud.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">🇩🇪 Deutschland — Rückkehr & nächster Karriereschritt (Jun 2026)</strong>
+        <strong class="lang-en">🇩🇪 Germany — Return & Next Career Step (Jun 2026)</strong>
+        <br />
+        <span class="lang-de inline">Nach mehreren Jahren Studium und Arbeit in Australien kehre ich mit internationaler Erfahrung, Anpassungsfähigkeit und einer klaren Motivation für Marketing, Sales, CRM, Daten und kundenzentrierte Transformation nach Deutschland zurück.</span>
+        <span class="lang-en inline">After several years of studying and working in Australia, I am returning to Germany with international experience, adaptability and a clear motivation for marketing, sales, CRM, data and customer-centric transformation.</span>
+      </div>
+
+      <div>
+        <strong class="lang-de">💳 Nächster Schritt: Nexi Graduate Program?</strong>
+        <strong class="lang-en">💳 Next Step: Nexi Graduate Program?</strong>
+        <br />
+        <span class="lang-de inline">Das Graduate Program verbindet digitales Marketing, europäische Zusammenarbeit, Projektmanagement und moderne Payment Experiences – genau die Themen, in denen ich wachsen und Verantwortung übernehmen möchte.</span>
+        <span class="lang-en inline">The Graduate Program connects digital marketing, European collaboration, project management and modern payment experiences, exactly the areas in which I want to grow and take responsibility.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="technology-band">
+    <h3 class="lang-de">Digitale Payment Experiences mitgestalten</h3>
+    <h3 class="lang-en">Shaping Digital Payment Experiences</h3>
+    <p class="lang-de">An Nexi begeistert mich, dass digitale Zahlungslösungen unmittelbar Teil des Alltags von Konsumenten, Händlern und Unternehmen sind. Gutes Marketing macht diese komplexen Lösungen verständlich, relevant und vertrauenswürdig.</p>
+    <p class="lang-en">What excites me about Nexi is that digital payment solutions are an immediate part of everyday life for consumers, merchants and businesses. Strong marketing makes these complex solutions understandable, relevant and trustworthy.</p>
+    <p class="lang-de">Für mich bedeutet modernes PayTech-Marketing, Customer Insights, digitale Kanäle, Produktverständnis und Daten so zu verbinden, dass bessere Experiences und nachhaltige Geschäftsergebnisse entstehen.</p>
+    <p class="lang-en">To me, modern PayTech marketing means connecting customer insights, digital channels, product understanding and data to create better experiences and sustainable business results.</p>
+  </section>
+
+  <section id="nexi">
+    <h3>Why Nexi?</h3>
+    <div class="accent-line"></div>
+
+    <div class="intro">
+      <p class="lang-de">Nexi verbindet digitale Technologie, europäische Reichweite und unternehmerisches Denken mit einem klaren Fokus auf die Zukunft des Zahlungsverkehrs.</p>
+      <p class="lang-en">Nexi combines digital technology, European reach and entrepreneurial thinking with a clear focus on the future of payments.</p>
+
+      <p class="lang-de">Das Graduate Program bietet für mich mehr als einen klassischen Berufseinstieg. Zwei Rotationen, Projektmanagement-Training, reale Business Cases und die Zusammenarbeit mit Kolleginnen und Kollegen aus ganz Europa schaffen ein Umfeld, in dem ich fachlich und persönlich wachsen kann.</p>
+      <p class="lang-en">For me, the Graduate Program offers more than a traditional entry-level position. Two rotations, project management training, real business cases and collaboration with colleagues across Europe create an environment in which I can grow professionally and personally.</p>
+
+      <p class="lang-de">Besonders attraktiv finde ich die Möglichkeit, digitales Marketing mit Customer Journey, CRM, Product Marketing, Go-to-Market und europäischer Zusammenarbeit zu verbinden.</p>
+      <p class="lang-en">I am particularly attracted by the opportunity to connect digital marketing with customer journey, CRM, product marketing, go-to-market and European collaboration.</p>
+    </div>
+  </section>
+
+  <section id="program">
+    <h3 class="lang-de">Warum dieses Programm zu mir passt</h3>
+    <h3 class="lang-en">Why This Program Fits Me</h3>
+    <div class="accent-line"></div>
+
+    <div class="program-grid">
+      <div class="program-box">
+        <div class="emoji">🧩</div>
+        <h4 class="lang-de">Customer Journey & Customer Centricity</h4>
+        <h4 class="lang-en">Customer Journey & Customer Centricity</h4>
+        <p class="lang-de">Meine Erfahrungen mit Customer Behaviour, Marktanalysen, CRM-nahen Tools und Kampagnen schaffen eine gute Grundlage, um Customer Journeys ganzheitlich zu verstehen und weiterzuentwickeln.</p>
+        <p class="lang-en">My experience with customer behaviour, market analysis, CRM-related tools and campaigns provides a strong foundation for understanding and developing customer journeys holistically.</p>
+      </div>
+
+      <div class="program-box">
+        <div class="emoji">🎯</div>
+        <h4 class="lang-de">Go-to-Market & Product Marketing</h4>
+        <h4 class="lang-en">Go-to-Market & Product Marketing</h4>
+        <p class="lang-de">Bei BRITA analysierte ich die kommerzielle Machbarkeit eines neuen Geschäftsmodells. Diese Erfahrung möchte ich nutzen, um digitale Produkte klar zu positionieren und erfolgreiche Go-to-Market-Initiativen zu unterstützen.</p>
+        <p class="lang-en">At BRITA, I analysed the commercial viability of a new business model. I want to build on this experience to position digital products clearly and support successful go-to-market initiatives.</p>
+      </div>
+
+      <div class="program-box">
+        <div class="emoji">📈</div>
+        <h4 class="lang-de">Data-driven Marketing & Business Impact</h4>
+        <h4 class="lang-en">Data-driven Marketing & Business Impact</h4>
+        <p class="lang-de">Ich möchte Marketingmaßnahmen kreativ und analytisch betrachten und verstehen, wie Daten, Technologie und Content gemeinsam zu messbaren Geschäftsergebnissen führen.</p>
+        <p class="lang-en">I want to approach marketing creatively and analytically and understand how data, technology and content work together to generate measurable business results.</p>
+      </div>
+
+      <div class="program-box">
+        <div class="emoji">🌍</div>
+        <h4 class="lang-de">European Collaboration & Project Ownership</h4>
+        <h4 class="lang-en">European Collaboration & Project Ownership</h4>
+        <p class="lang-de">Meine Zeit in Australien hat meine Selbstständigkeit, interkulturelle Kommunikation und Anpassungsfähigkeit gestärkt. Diese Erfahrungen möchte ich in europäische Projekte und internationale Teams einbringen.</p>
+        <p class="lang-en">My time in Australia strengthened my independence, intercultural communication and adaptability. I want to contribute these experiences to European projects and international teams.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="requirements">
+    <h3 class="lang-de">Direkter Fit zu Nexis Anforderungen</h3>
+    <h3 class="lang-en">Direct Match With Nexi’s Requirements</h3>
+    <div class="accent-line"></div>
+
+    <p class="section-subtitle lang-de">Nexi sucht Masterabsolventen mit Marketing- oder Business-Hintergrund, internationaler Erfahrung, sehr guten Deutsch- und Englischkenntnissen, Ownership, Neugier und Freude an Teamarbeit.</p>
+    <p class="section-subtitle lang-en">Nexi is looking for Master’s graduates with a background in Marketing or Business, international experience, strong German and English skills, ownership, curiosity and a collaborative mindset.</p>
+
+    <div class="cards">
+      <div class="card accent">
+        <div class="emoji">🎓</div>
+        <h4 class="lang-de">Sehr guter internationaler Master</h4>
+        <h4 class="lang-en">Strong International Master’s Degree</h4>
+        <p class="lang-de">Master of Management an der University of Technology Sydney mit Global Strategic Management und Strategic Supply Chain Management. Abschluss: WAM 81,42, GPA 6,08.</p>
+        <p class="lang-en">Master of Management at the University of Technology Sydney with a focus on Global Strategic Management and Strategic Supply Chain Management. Final results: WAM 81.42, GPA 6.08.</p>
+      </div>
+
+      <div class="card accent">
+        <div class="emoji">📣</div>
+        <h4 class="lang-de">Digitales Marketingverständnis</h4>
+        <h4 class="lang-en">Digital Marketing Understanding</h4>
+        <p class="lang-de">Bei Tokyo Headspa unterstützte ich Social Media und EDM Campaign Management, Optimierung, Performance Analysis sowie AI-assisted Content Ideation.</p>
+        <p class="lang-en">At Tokyo Headspa, I supported social media and EDM campaign management, optimisation, performance analysis and AI-assisted content ideation.</p>
+      </div>
+
+      <div class="card accent">
+        <div class="emoji">🔍</div>
+        <h4 class="lang-de">Analyse, Reporting & Empfehlungen</h4>
+        <h4 class="lang-en">Analysis, Reporting & Recommendations</h4>
+        <p class="lang-de">Bei BRITA Australia arbeitete ich an Marktanalysen, Kundensegmentierung, Customer Behaviour Research, Commercial Viability Analysis und Management-Präsentationen.</p>
+        <p class="lang-en">At BRITA Australia, I worked on market analysis, customer segmentation, customer behaviour research, commercial viability analysis and management presentations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="ideas">
+    <h3 class="lang-de">Drei Themen, die ich bei Nexi besonders spannend finde</h3>
+    <h3 class="lang-en">Three Topics I Find Especially Exciting at Nexi</h3>
+    <div class="accent-line"></div>
+
+    <div class="cards">
+      <div class="card accent">
+        <div class="emoji">⚙️</div>
+        <h4 class="lang-de">Payment Experiences vereinfachen</h4>
+        <h4 class="lang-en">Simplifying Payment Experiences</h4>
+        <p class="lang-de">Mich interessiert, wie digitale Zahlungslösungen so kommuniziert und gestaltet werden können, dass sie für Konsumenten und Händler einfach, relevant und vertrauenswürdig sind.</p>
+        <p class="lang-en">I am interested in how digital payment solutions can be communicated and designed to feel simple, relevant and trustworthy for consumers and merchants.</p>
+      </div>
+
+      <div class="card accent">
+        <div class="emoji">💻</div>
+        <h4 class="lang-de">Digital Marketing & CRM</h4>
+        <h4 class="lang-en">Digital Marketing & CRM</h4>
+        <p class="lang-de">Digitale Kanäle und E-Commerce bieten die Chance, Kunden gezielter zu erreichen, Angebote besser zu personalisieren und Wachstum messbar zu gestalten.</p>
+        <p class="lang-en">CRM and marketing automation enable scalable, personalized and measurable customer engagement along the entire customer journey.</p>
+      </div>
+
+      <div class="card accent">
+        <div class="emoji">🌍</div>
+        <h4 class="lang-de">Europäisches Wachstum & lokale Relevanz</h4>
+        <h4 class="lang-en">Europäisches Wachstum & lokale Relevanz</h4>
+        <p class="lang-de">Europäische Märkte verbinden gemeinsame technologische Entwicklungen mit unterschiedlichen Kundenbedürfnissen, regulatorischen Rahmenbedingungen und lokalen Marktlogiken.</p>
+        <p class="lang-en">European markets combine shared technological developments with different customer needs, regulatory environments and local market dynamics.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight">
+    <h3 class="lang-de">Meine Motivation</h3>
+    <h3 class="lang-en">My Motivation</h3>
+    <div class="accent-line"></div>
+
+    <p class="lang-de">Ich bin über Kontinente hinweg gegangen, um mich weiterzuentwickeln, habe in internationalen Umfeldern studiert und gearbeitet und dabei eine starke Leidenschaft für Marketing, Customer Insights, datengetriebene Entscheidungen und kundenorientierte Transformation entwickelt.</p>
+    <p class="lang-en">I moved across continents to challenge myself, studied and worked in international environments and developed a strong passion for marketing, customer insights, data-driven decisions and customer-centric transformation.</p>
+
+    <p class="lang-de">Jetzt suche ich ein Umfeld, in dem ich digitales Marketing, CRM, strategisches Denken und Projektverantwortung mit europäischer Zusammenarbeit und moderner Technologie verbinden kann.</p>
+    <p class="lang-en">I am now looking for an environment where I can connect digital marketing, CRM, strategic thinking and project ownership with European collaboration and modern technology.</p>
+
+    <p class="lang-de">Für mich ist das Nexi Graduate Program genau diese Möglichkeit.</p>
+    <p class="lang-en">For me, the Nexi Graduate Program offers exactly this opportunity.</p>
+  </section>
+
+  <footer id="contact">
+    <p><strong>Jan Kraege</strong></p>
+    <p>Email: <a href="mailto:jan.kraege@icloud.com">jan.kraege@icloud.com</a></p>
+    <p>Phone: <a href="tel:+4915226436229">+49 152 26436229</a></p>
+    <p>LinkedIn: <a href="https://www.linkedin.com/in/jan-kraege" target="_blank">linkedin.com/in/jan-kraege</a></p>
+  </footer>
+
+  <script>
+    const toggleButton = document.getElementById("languageToggle");
+
+    function setLanguage(language) {
+      if (language === "en") {
+        document.body.classList.remove("show-de");
+        document.body.classList.add("show-en");
+        document.documentElement.lang = "en";
+        toggleButton.textContent = "Deutsch";
+      } else {
+        document.body.classList.remove("show-en");
+        document.body.classList.add("show-de");
+        document.documentElement.lang = "de";
+        toggleButton.textContent = "English";
+      }
+    }
+
+    toggleButton.addEventListener("click", function () {
+      const currentlyGerman = document.body.classList.contains("show-de");
+      setLanguage(currentlyGerman ? "en" : "de");
+    });
+
+    setLanguage("de");
+  </script>
+
+</body>
+</html>
